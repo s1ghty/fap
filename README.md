@@ -1,24 +1,6 @@
 # fap
 
-Minimal C package manager. No daemon, no runtime, no bullshit.
-
-## Status
-
-| Module       | File             | Status        |
-|-------------|------------------|---------------|
-| Types/API    | include/fap.h    | ✅ done        |
-| Util/paths   | src/util.c       | ✅ done        |
-| SHA256       | src/hash.c       | ✅ done        |
-| CLI dispatch | src/main.c       | ✅ done        |
-| CLI commands | src/cli.c        | ✅ done        |
-| TOML parser  | src/config.c     | ✅ done        |
-| Lock file    | src/lock.c       | ✅ done        |
-| JSON helpers | src/json.c       | ✅ done        |
-| Registry     | src/registry.c   | ✅ done        |
-| Dep resolver | src/resolver.c   | ✅ done        |
-| Download     | src/package.c    | ✅ done        |
-| Install      | src/install.c    | ✅ done        |
-| Tests        | tests/*.c        | ✅ done (206 checks across 8 files) |
+A small binary package manager for Linux, written in C99. Built with the help of Claude Code and AI.
 
 ## Build
 
@@ -87,16 +69,6 @@ there's no per-user way to extend the dynamic linker's search path —
 `/etc/ld.so.conf.d` is system-wide and needs root. In system mode fap
 *has* root, so a real `ld.so.conf.d` entry would be more idiomatic there —
 not done yet; wrapper scripts still work correctly in system mode too.
-
-## Implementation order (recommended for Claude Code sessions)
-
-1. `src/lock.c`     — pure JSON read/write, no network, testable in isolation
-2. `src/config.c`   — TOML parse with vendor/toml.h, needs vendor dir setup first
-3. `src/registry.c` — libcurl fetch + JSON parse of channel index
-4. `src/package.c`  — libcurl download + zstd extract + SHA256 verify
-5. `src/install.c`  — staging dir logic + rename + symlinks
-6. `src/cli.c`      — wire up commands to the above
-7. More tests
 
 ## Moving to a new machine
 
